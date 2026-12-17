@@ -74,7 +74,7 @@ class AuthMiddleware
             session()->forget('emp_data');
             session()->flush();
             $redirectUrl = urlencode(route('dashboard'));
-            $authifyUrl  = "http://192.168.2.221:8200/logout?token={$token}&redirect={$redirectUrl}";
+            $authifyUrl  = "http://192.168.20.21:8200/logout?token={$token}&redirect={$redirectUrl}";
             return Inertia::render('Unauthorized', [
                 'logoutUrl' => $authifyUrl,
                 'message'   => 'Access Restricted: You do not have permission to access the JORF.',
@@ -127,6 +127,6 @@ class AuthMiddleware
     private function redirectToLogin(Request $request)
     {
         $redirectUrl = urlencode($request->fullUrl());
-        return redirect("http://192.168.2.221:8200/login?redirect={$redirectUrl}");
+        return redirect("http://192.168.20.21:8200/login?redirect={$redirectUrl}");
     }
 }

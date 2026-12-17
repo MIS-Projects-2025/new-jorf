@@ -184,7 +184,7 @@ This starts three processes concurrently:
 
 This app does **not** have its own login page. It uses an external Authify SSO:
 
-1. Unauthenticated users are redirected to `http://192.168.2.221:8200/login?redirect=...`
+1. Unauthenticated users are redirected to `http://192.168.20.21:8200/login?redirect=...`
 2. After login, Authify redirects back with `?key=TOKEN`
 3. `AuthMiddleware` validates the token against the authify database
 4. A 7-day cookie is set so subsequent requests don't re-query authify
@@ -362,7 +362,7 @@ composer dump-autoload
 ### Authentication not working (local dev)
 
 - Verify `ADB_*` env variables point to a reachable authify database
-- The app redirects to `http://192.168.2.221:8200/login` — this must be accessible from your machine
+- The app redirects to `http://192.168.20.21:8200/login` — this must be accessible from your machine
 - Check the `AuthMiddleware` — you can temporarily bypass it for local development by returning `$next($request)` at the top and manually seeding `session('emp_data')`
 
 ### Real-time notifications not working

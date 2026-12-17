@@ -16,13 +16,13 @@ window.echo = new Echo({
     broadcaster: "pusher",
     key: "e9b3f1a7c6d8b2f0a3d5c7e1f0a9b2c4",
     cluster: "mt1", // ← required even when using wsHost
-    wsHost: "192.168.2.221",
+    wsHost: "192.168.20.21",
     wsPort: 6003,
     wssPort: 6003,
     forceTLS: false,
     disableStats: true, // ← add this to stop Pusher phoning home
     enabledTransports: ["ws"],
-    authEndpoint: "http://192.168.2.221:8191/JORF/broadcasting/auth",
+    authEndpoint: "http://192.168.20.21:8191/JORF/broadcasting/auth",
     auth: {
         headers: {
             "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]')

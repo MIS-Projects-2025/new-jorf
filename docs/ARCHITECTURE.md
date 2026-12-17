@@ -277,7 +277,7 @@ AuthenticationController::logout()
   - Gets SSO token from cookie/session
   - Clears Laravel session
   - Deletes cookie
-  - Redirects to: http://192.168.2.221:8200/logout?token=TOKEN&redirect=...
+  - Redirects to: http://192.168.20.21:8200/logout?token=TOKEN&redirect=...
 ```
 
 ### Admin Middleware
@@ -721,7 +721,7 @@ PUSHER_SCHEME=https
 PUSHER_APP_CLUSTER=mt1
 
 # External services
-INVENTORY_API_URL=http://192.168.2.221:8191
+INVENTORY_API_URL=http://192.168.20.21:8191
 INVENTORY_API_TOKEN=
 ```
 

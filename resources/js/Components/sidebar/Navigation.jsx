@@ -6,6 +6,7 @@ import {
     Settings,
     SheetIcon,
     LayoutDashboard,
+    FileUp,
 } from "lucide-react";
 import Dropdown from "./DropDown";
 import { UserAddOutlined } from "@ant-design/icons";
@@ -49,6 +50,14 @@ export default function NavLinks({ isSidebarOpen }) {
                 label="JORF Table"
                 isSidebarOpen={isSidebarOpen}
             />
+            {emp_data?.system_roles?.includes("Facilities_Coordinator") && (
+                <SidebarLink
+                    href={route("reports.jorf-logs.page")}
+                    label="Export page"
+                    icon={<FileUp className="w-5 h-5" />}
+                    isSidebarOpen={isSidebarOpen}
+                />
+            )}
             {emp_data?.system_roles?.includes("Facilities_Coordinator") && (
                 <Dropdown
                     label="Settings"

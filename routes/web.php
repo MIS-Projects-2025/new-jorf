@@ -15,6 +15,9 @@ require __DIR__ . '/general.php';
 require __DIR__ . '/admin.php';
 //Jorf
 require __DIR__ . '/jorf.php';
+
+//Report
+require __DIR__ . '/reports.php';
 Route::get("/demo", [DemoController::class, 'index'])->name('demo');
 
 Route::fallback(function () {
